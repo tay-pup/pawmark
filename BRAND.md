@@ -95,9 +95,13 @@ Free and open source. Made by tay_pup, built on Markless (MIT).
 
 ## Publishing checklist
 
-1. Create the GitHub repo **tay-pup/pawmark** (public) and push this folder, including `images/`.
-2. Generate `assets/icon.png` and `images/banner.png`, then take the screenshots above.
-3. Create the publisher **tay-pup** at marketplace.visualstudio.com/manage (sign in with a Microsoft account).
-4. In Azure DevOps, create a Personal Access Token with **Marketplace → Manage** scope.
-5. Run `npm i -g @vscode/vsce`, then `vsce login tay-pup`, then `vsce publish` from this folder.
-6. Once it's live, remove `"preview": true` from `package.json` for the next version when you're happy it's stable.
+Global Azure DevOps tokens were retired on 1 December 2026, so Pawmark is published by uploading the VSIX by hand. No token or Azure subscription is needed.
+
+**First release**
+1. Go to marketplace.visualstudio.com/manage, choose the **tay-pup** publisher, then **+ New extension → Visual Studio Code**.
+2. Upload `pawmark-1.0.0.vsix`.
+
+**Updates**
+1. Bump `version` in `package.json` and add a `CHANGELOG.md` entry, then push.
+2. GitHub Actions builds the VSIX. Download it from the run's **Artifacts**, or push a `v1.0.1` tag to attach it to a GitHub release.
+3. On the manage page, click **⋯ → Update** next to Pawmark and upload the new VSIX.

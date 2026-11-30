@@ -1,0 +1,25 @@
+name: Publish to VS Code Marketplace
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Package
+        run: npx --yes @vscode/vsce package --no-dependencies
+      - name: Publish
+        run: npx --yes @vscode/vsce publish --no-dependencies -p "$VSCE_PAT"
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pawmark-vsix
+          path: "*.vsix"

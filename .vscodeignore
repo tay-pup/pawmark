@@ -1,0 +1,6 @@
+BRAND.md
+demo.md
+images/**
+.github/**
+*.vsix
+.gitignore

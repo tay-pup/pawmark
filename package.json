@@ -1,0 +1,227 @@
+{
+  "name": "pawmark",
+  "publisher": "tay-pup",
+  "displayName": "Pawmark",
+  "description": "Live Markdown notes inside VS Code. Hides the syntax as you write, with inline images, LaTeX, Mermaid diagrams, tables, callouts, highlights and underline.",
+  "version": "1.0.0",
+  "preview": true,
+  "engines": {
+    "vscode": "^1.82.0"
+  },
+  "license": "MIT",
+  "categories": [
+    "Visualization",
+    "Notebooks",
+    "Formatters",
+    "Other"
+  ],
+  "keywords": [
+    "markdown",
+    "notes",
+    "live preview",
+    "wysiwyg",
+    "inline",
+    "typora",
+    "obsidian",
+    "latex",
+    "mermaid",
+    "note taking"
+  ],
+  "author": {
+    "name": "tay_pup"
+  },
+  "icon": "assets/icon.png",
+  "galleryBanner": {
+    "color": "#1E1B2E",
+    "theme": "dark"
+  },
+  "homepage": "https://github.com/tay-pup/pawmark#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tay-pup/pawmark"
+  },
+  "bugs": {
+    "url": "https://github.com/tay-pup/pawmark/issues"
+  },
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "main": "./out/main.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "pawmark",
+          "icon": "assets/activityBar.svg",
+          "title": "Pawmark"
+        }
+      ]
+    },
+    "views": {
+      "pawmark": [
+        {
+          "type": "webview",
+          "id": "pawmark.mermaid",
+          "name": "Diagram Preview",
+          "visibility": "visible"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "pawmark.toggle",
+        "key": "ctrl+shift+m",
+        "when": "resourceLangId == markdown"
+      }
+    ],
+    "commands": [
+      {
+        "command": "pawmark.toggle",
+        "title": "Toggle Live Preview",
+        "category": "Pawmark",
+        "enablement": "resourceLangId == markdown",
+        "icon": {
+          "dark": "./assets/toggle.svg",
+          "light": "./assets/toggle.svg"
+        }
+      },
+      {
+        "command": "pawmark.moveUrlsToDefinitions",
+        "title": "Move Link URLs to the End of the Note",
+        "category": "Pawmark",
+        "enablement": "resourceLangId == markdown"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "when": "resourceLangId == markdown",
+          "command": "pawmark.toggle",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": [
+      {
+        "title": "Pawmark",
+        "properties": {
+          "pawmark.emphasis": {
+            "description": "Decorate bold, italics and strikethrough",
+            "type": "boolean",
+            "default": true
+          },
+          "pawmark.highlight": {
+            "markdownDescription": "Highlight `==marked text==`",
+            "type": "boolean",
+            "default": true
+          },
+          "pawmark.heading": {
+            "description": "Decorate headings",
+            "type": "boolean",
+            "default": true
+          },
+          "pawmark.horizontalRule": {
+            "description": "Decorate horizontal rule",
+            "type": "boolean",
+            "default": true
+          },
+          "pawmark.inlineCode": {
+            "description": "Decorate inline code",
+            "type": "boolean",
+            "default": true
+          },
+          "pawmark.codeBlock": {
+            "description": "Decorate fenced and indented code blocks",
+            "type": "boolean",
+            "default": true
+          },
+          "pawmark.inlineImage.enabled": {
+            "description": "Enable image preview",
+            "type": "boolean",
+            "default": true
+          },
+          "pawmark.inlineImage.autoPreview": {
+            "description": "Preview images automatically",
+            "type": "boolean",
+            "default": true
+          },
+          "pawmark.mermaid": {
+            "description": "Render mermaid diagrams",
+            "type": "boolean",
+            "default": true
+          },
+          "pawmark.latex": {
+            "description": "Render LaTeX",
+            "type": "boolean",
+            "default": true
+          },
+          "pawmark.list": {
+            "description": "Decorate lists",
+            "type": "boolean",
+            "default": true
+          },
+          "pawmark.listBullets": {
+            "markdownDescription": "Symbols shown in place of the `-`, `*` and `+` markers of unordered list items, one per nesting level (repeating). Use `[]` to keep the markers as typed. Ordered lists keep their numbers.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [
+              "•",
+              "◦",
+              "▪"
+            ]
+          },
+          "pawmark.quote": {
+            "description": "Decorate quotes",
+            "type": "boolean",
+            "default": true
+          },
+          "pawmark.table": {
+            "description": "Render tables",
+            "type": "boolean",
+            "default": true
+          },
+          "pawmark.html": {
+            "description": "Decorate HTML tags",
+            "type": "boolean",
+            "default": true
+          },
+          "pawmark.link": {
+            "description": "Decorate link and image urls",
+            "type": "boolean",
+            "default": true
+          },
+          "pawmark.hoverImage": {
+            "description": "Preview image on hover",
+            "type": "boolean",
+            "default": true
+          },
+          "pawmark.cursorDisables": {
+            "description": "Disable concealment around the cursor and selection",
+            "type": "boolean",
+            "default": true
+          }
+        }
+      }
+    ],
+    "colors": [
+      {
+        "id": "pawmark.highlightBackground",
+        "description": "Background of ==highlighted== text in Pawmark",
+        "defaults": {
+          "dark": "#ff5fa23d",
+          "light": "#ff5fa233",
+          "highContrast": "#ff5fa266",
+          "highContrastLight": "#ff5fa244"
+        }
+      }
+    ],
+    "snippets": [
+      {
+        "language": "markdown",
+        "path": "./snippets/pawmark.code-snippets"
+      }
+    ]
+  }
+}

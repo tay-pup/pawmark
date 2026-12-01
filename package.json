@@ -3,7 +3,7 @@
   "publisher": "tay-pup",
   "displayName": "Pawmark",
   "description": "Live Markdown notes inside VS Code. Hides the syntax as you write, with inline images, LaTeX, Mermaid diagrams, tables, callouts, highlights and underline.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "preview": true,
   "engines": {
     "vscode": "^1.82.0"
@@ -201,6 +201,11 @@
             "description": "Disable concealment around the cursor and selection",
             "type": "boolean",
             "default": true
+          },
+          "pawmark.tableAccentColor": {
+            "type": "string",
+            "default": "",
+            "markdownDescription": "Accent colour for table headers, as a hex code like `#4FC3F7`. Leave empty for Pawmark pink, or set to `neutral` for plain grey headers that match any theme."
           }
         }
       }

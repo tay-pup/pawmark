@@ -75,7 +75,9 @@ Inline `code` gets a subtle pill. Fenced code blocks get a clean background and 
 
 
 ### Tables, lists and checklists
-Tables are drawn as real grids. Bullets become tidy symbols. Task lists turn into ☐ and ☑ boxes.
+Tables are drawn as clean cards: rounded border, tinted header, soft row stripes, and column alignment from your `:---:` markers. Inline code, highlights and links inside cells are styled too. Colours adapt to light, dark and high-contrast themes. Bullets become tidy symbols, and task lists turn into ☐ and ☑ boxes.
+
+<img src="images/tables.png" alt="Pawmark tables in five different themes" width="760">
 
 
 ### Links without the clutter
@@ -124,6 +126,7 @@ Everything can be turned on or off under **Settings → Extensions → Pawmark**
 | `pawmark.latex` | on | Render maths |
 | `pawmark.mermaid` | on | Render diagrams |
 | `pawmark.table` | on | Render tables |
+| `pawmark.tableAccentColor` | pink | Table header colour (hex, or `neutral`) |
 | `pawmark.list` | on | Decorate lists |
 | `pawmark.listBullets` | `["•", "◦", "▪"]` | Bullet symbol for each nesting level (`[]` keeps your own) |
 | `pawmark.quote` | on | Decorate blockquotes |

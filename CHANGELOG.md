@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Cleaner, solid paw icon in the Activity Bar.
+
 ## 1.1.0 — Better tables
 
 - Tables are now rendered as cards: rounded border, tinted header, row stripes and separators.
